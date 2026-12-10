@@ -1,499 +1,464 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ilanahai Pehan | Data Analyst Portfolio</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ilanahai Pehan Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --accent:#f97316;
-  --text:#ffffff;
-  --muted:#cbd5e1;
-  --bg:#0f172a;
-  --card:#020617;
+/* Layout: indigo hero with floating 3D shapes > sunny About > mint Experience > indigo Projects with per-card colors > violet-pink Contact */
+:root {
+  --navy: #15123b;
+  --navy-2: #211d57;
+  --violet: #7b3ff2;
+  --pink: #ff4fa3;
+  --teal: #12c4b0;
+  --yellow: #ffd23f;
+  --blue: #2f7bff;
+  --sun: #fff1b8;
+  --mint: #d3f6ea;
+  --ink: #1b1745;
+  --soft: #cfc8ff;
+  --f-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter: clamp(16px, 5vw, 64px);
+  color-scheme: light;
 }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--navy); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font-family: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin-inline: auto; padding-inline: var(--gutter); }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 14px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.02; letter-spacing: -.02em; }
+h2 { font-size: clamp(34px, 6vw, 60px); font-weight: 800; }
+p { margin: 0; }
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:'Poppins',sans-serif;
-  scroll-behavior:smooth;
-}
+/* Nav */
+.nav { position: absolute; inset: 0 0 auto 0; z-index: 5; padding-block: 22px; }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.mark { font-family: var(--f-display); font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav a.l { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #fff; text-decoration: none; opacity: .85; }
+.nav a.l:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--yellow); }
 
-body{
-  background:var(--bg);
-  color:var(--text);
-}
-
-/* NAVBAR */
-nav{
-  position:fixed;
-  top:0;
-  width:100%;
-  padding:18px 60px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  z-index:100;
-  transition:.3s;
-}
-
-nav.scrolled{
-  background:rgba(15,23,42,.9);
-  backdrop-filter:blur(10px);
-}
-
-nav h2{
-  font-weight:700;
-}
-
-nav ul{
-  list-style:none;
-  display:flex;
-  gap:28px;
-}
-
-nav ul li a{
-  text-decoration:none;
-  color:var(--text);
-  font-weight:500;
-  opacity:.85;
-}
-
-nav ul li a:hover,
-nav ul li a.active{
-  opacity:1;
-  color:var(--accent);
-}
-
-/* HERO */
-.hero{
-  min-height:100vh;
+/* Hero */
+.hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; padding-block: 140px 0; }
+.hero::before {
+  content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(to right,rgba(0,0,0,.75),rgba(0,0,0,.25)),
-    url('https://images.unsplash.com/photo-1492724441997-5dc865305da7') center/cover no-repeat;
-  display:flex;
-  align-items:center;
-  padding:0 80px;
+    radial-gradient(640px 460px at 82% 18%, rgba(123,63,242,.85), transparent 65%),
+    radial-gradient(560px 420px at 10% 92%, rgba(255,79,163,.6), transparent 65%),
+    radial-gradient(420px 320px at 62% 88%, rgba(18,196,176,.5), transparent 65%),
+    radial-gradient(300px 240px at 36% 8%, rgba(47,123,255,.5), transparent 65%);
 }
+.hero .wrap { position: relative; z-index: 2; }
+.hero .eyebrow { color: var(--yellow); }
+.hero h1 { font-size: clamp(56px, 11vw, 150px); font-weight: 800; letter-spacing: -.045em; line-height: .88; margin-left: -.04em; }
+.hero h1 span { display: block; }
+.hero h1 .g { background: linear-gradient(90deg, var(--yellow), var(--pink) 55%, #b794ff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.tagline { max-width: 32ch; font-size: clamp(19px, 2.4vw, 26px); line-height: 1.35; margin-top: 28px; font-weight: 500; }
+.tag-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; max-width: 520px; }
+.chip { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; padding: 6px 12px; border-radius: 999px; color: var(--ink); font-weight: 500; }
+.chip:nth-child(1) { background: var(--yellow); } .chip:nth-child(2) { background: var(--pink); } .chip:nth-child(3) { background: var(--teal); } .chip:nth-child(4) { background: #b794ff; } .chip:nth-child(5) { background: #7fb0ff; }
+.stats { position: relative; z-index: 2; margin-top: 64px; background: rgba(255,255,255,.08); border-top: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); }
+.stats .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat { padding: 26px 20px 28px 0; min-width: 0; }
+.stat + .stat { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.25); }
+.stat b { display: block; font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 5vw, 52px); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat:nth-child(1) b { color: var(--yellow); } .stat:nth-child(2) b { color: var(--teal); } .stat:nth-child(3) b { color: var(--pink); }
+.stat span { display: block; margin-top: 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
 
-.hero-content{
-  max-width:650px;
-}
+/* About */
+.about { background: var(--sun); padding-block: clamp(72px, 10vw, 130px); }
+.about .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.portrait { position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 28px; overflow: hidden; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--pink); margin: 0; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.portrait figcaption { position: absolute; left: 14px; bottom: 12px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #fff; }
+.about .eyebrow { color: var(--violet); }
+.about h2 { color: var(--ink); margin-bottom: 26px; }
+.about p { color: #3a3470; max-width: 58ch; }
+.about p + p { margin-top: 16px; }
+.about .certs-h { font-size: 24px; font-weight: 700; margin-top: 32px; color: var(--ink); }
+.certs { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; }
+.certs li { font-size: 15px; padding-top: 10px; border-top: 4px solid var(--c); color: var(--ink); font-weight: 600; }
+.certs li small { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #6a62a8; font-weight: 400; }
 
-.hero h1{
-  font-size:3.5rem;
-  margin-bottom:15px;
-}
+/* Experience */
+.exp { background: var(--mint); color: var(--ink); padding-block: clamp(72px, 10vw, 130px); }
+.exp .eyebrow { color: #0b8a7a; }
+.exp h2 { margin-bottom: clamp(36px, 6vw, 64px); }
+.tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.job { --c: var(--pink); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 12px clamp(20px, 5vw, 56px); padding: 28px clamp(20px, 3vw, 36px); background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--c); }
+.job.t { --c: #0b8a7a; } .job.b { --c: var(--blue); } .job.v { --c: var(--violet); }
+.job .when { font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; align-self: start; justify-self: start; background: var(--c); color: #fff; padding: 5px 12px; border-radius: 999px; }
+.job h3 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -.015em; line-height: 1.1; }
+.job .org { font-weight: 600; margin-top: 6px; color: var(--c); }
+.job p.d { margin-top: 14px; max-width: 60ch; color: #3a3470; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.tag { font-family: var(--f-mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c, #fff) 18%, #fff); color: var(--ink); border: 1.5px solid var(--c, currentColor); }
 
-.hero h1 span{
-  color:var(--accent);
-}
+/* Projects */
+.proj { background: var(--navy); color: #fff; padding-block: clamp(72px, 10vw, 130px); }
+.proj .eyebrow { color: var(--yellow); }
+.proj h2 { margin-bottom: clamp(36px, 6vw, 60px); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.card { --a: var(--pink); display: flex; flex-direction: column; background: var(--navy-2); border: 3px solid var(--a); border-radius: 22px; overflow: hidden; min-width: 0; box-shadow: 8px 8px 0 var(--a); }
+.card.t { --a: var(--teal); } .card.y { --a: var(--yellow); } .card.bl { --a: #5b9bff; }
+.cover { aspect-ratio: 16 / 9; max-width: 100%; border-bottom: 3px solid var(--a); }
+.cover svg { display: block; width: 100%; height: 100%; }
+.bgc { fill: #1d1950; } .gr { stroke: #3b3790; } .fa { fill: var(--a); } .sa { stroke: var(--a); } .fw { fill: #fff; } .sw { stroke: #fff; } .fs { fill: var(--soft); } .tx { fill: var(--soft); font-family: "IBM Plex Mono", monospace; }
+.card .body { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.card h3 { font-size: 26px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; color: var(--a); }
+.card p { color: #d9d4ff; font-size: 15.5px; }
+.card .tags { margin-top: auto; padding-top: 6px; }
+.card .tag { background: color-mix(in srgb, var(--a) 22%, transparent); color: #fff; border-color: var(--a); }
+.note { margin-top: 30px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); letter-spacing: .04em; }
 
-.hero p{
-  color:var(--muted);
-  font-size:1.1rem;
-  line-height:1.6;
-  margin-bottom:30px;
-}
+/* Contact */
+.contact { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; padding-block: clamp(64px, 9vw, 110px) 48px; }
+.contact .eyebrow { color: var(--yellow); }
+.contact h2 { font-size: clamp(40px, 8vw, 96px); max-width: 14ch; }
+.contact .lede { margin-top: 22px; max-width: 46ch; font-size: 19px; }
+.links { margin-top: 38px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.links div { padding: 18px 20px 20px; min-width: 0; background: rgba(21,18,59,.55); border: 2px solid rgba(255,255,255,.35); border-radius: 18px; }
+.links small { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); margin-bottom: 6px; }
+.links span { font-size: 17px; overflow-wrap: anywhere; user-select: all; }
+.foot { margin-top: 56px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 
-.hero-buttons a{
-  display:inline-block;
-  padding:12px 30px;
-  border-radius:30px;
-  text-decoration:none;
-  font-weight:600;
-  margin-right:15px;
-}
+/* 3D depth: hero shapes + tilt cards */
+#shapes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; pointer-events: none; }
+.tilt { position: relative; transform-style: preserve-3d; transition: transform .2s ease-out; will-change: transform; }
+.tilt.tilting { transition: transform .06s linear; }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .2s; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.28), transparent 62%); }
+.tilt:hover::after { opacity: 1; }
+@media (max-width: 700px) { #shapes { opacity: .5; } }
 
-.btn-primary{
-  background:var(--accent);
-  color:#000;
+@media (max-width: 820px) {
+  .about .grid { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 340px; }
+  .job { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .links { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 120px; }
 }
-
-.btn-outline{
-  border:2px solid var(--accent);
-  color:var(--accent);
+@media (max-width: 520px) {
+  .stat { padding-right: 10px; }
+  .stat + .stat { padding-left: 14px; }
+  .stat span { font-size: 10px; letter-spacing: .08em; }
+  .certs { grid-template-columns: minmax(0, 1fr); }
+  .nav ul { gap: 14px; }
 }
-
-/* SECTION */
-section{
-  padding:100px 80px;
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero h1 span + span { animation-delay: .12s; }
+  @keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
-
-section h2{
-  font-size:2.3rem;
-  margin-bottom:40px;
-}
-
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:25px;
-}
-
-.card{
-  background:var(--card);
-  padding:30px;
-  border-radius:18px;
-  transition:.4s;
-}
-
-.card h3{
-  color:var(--accent);
-  margin-bottom:10px;
-}
-
-.card a{
-  color:var(--accent);
-  text-decoration:none;
-}
-
-.card a:hover{
-  text-decoration:underline;
-}
-
-/* FOOTER */
-footer{
-  padding:30px;
-  text-align:center;
-  color:var(--muted);
-}
-
-/* MOBILE */
-@media(max-width:768px){
-  nav{padding:15px 25px}
-  nav ul{display:none}
-  .hero{padding:0 25px}
-  .hero h1{font-size:2.4rem}
-  section{padding:80px 25px}
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
-</head>
 
-<body>
-
-<!-- NAV -->
-<nav id="navbar">
-  <h2>Ilanahai</h2>
-  <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero" id="home">
-  <div class="hero-content">
-    <h1>Hello, I'm <span>Ilanahai</span></h1>
-    <p>
-      Data Analyst & Cloud Analytics Engineer<br>
-      SQL • Python • Power BI • Microsoft Azure
-    </p>
-    <div class="hero-buttons">
-      <a href="#projects" class="btn-primary">View Projects</a>
-      <a href="Ilanahai_Pehan_Resume.pdf" target="_blank" class="btn-outline">Download CV</a>
-    </div>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">Lucky Pehan</a>
+    <ul>
+      <li><a class="l" href="#about">About</a></li>
+      <li><a class="l" href="#experience">Experience</a></li>
+      <li><a class="l" href="#projects">Projects</a></li>
+      <li><a class="l" href="#contact">Contact</a></li>
+    </ul>
   </div>
-</div>
+</header>
 
-<!-- ABOUT -->
-<section id="about">
-  <h2>About Me</h2>
-  <p style="max-width:900px;line-height:1.8;color:#cbd5e1;">
-    Data Science professional skilled in Python, SQL, machine learning, data analysis, and data visualization, with hands-on experience in Azure and Google Cloud platforms. Passionate about transforming raw data into actionable insights and building scalable analytical workflows.
-Experienced in working with large datasets, developing predictive models, and creating dashboards that support business decision-making. Strong problem-solving mindset with a focus on data quality, performance, and continuous improvement.
-  </p>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <h2>Experience</h2>
-
-  <div class="cards">
-
-    <!-- GEN AI INTERN -->
-    <div class="card">
-      <h3>Generative AI Intern — Google Cloud</h3>
-      <p style="color:#94a3b8;">Virtual Internship</p>
-
-      <ul style="line-height:1.7; color:#cbd5e1; margin-top:12px;">
-        <li>
-          Gained hands-on exposure to Generative AI concepts using Google Cloud
-          tools and services.
-        </li>
-        <li>
-          Worked with prompt engineering and foundation models using
-          Vertex AI.
-        </li>
-        <li>
-          Learned practical applications of Generative AI for text generation,
-          summarization, and business use cases.
-        </li>
-        <li>
-          Understood responsible AI principles, model limitations, and
-          real-world deployment considerations.
-        </li>
-      </ul>
+<main id="top">
+  <section class="hero" id="hero">
+    <canvas id="shapes" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow">Data Analyst · Data Science · AI/ML</p>
+      <h1><span>Lucky</span><span class="g">Pehan</span></h1>
+      <p class="tagline">I turn raw data into dashboards, pipelines and models that answer real questions.</p>
+      <div class="tag-row">
+        <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">Azure</span><span class="chip">RAG</span><span class="chip">SQL</span>
+      </div>
     </div>
-
-    <!-- DATA ANNOTATOR -->
-    <div class="card">
-      <h3>Data Annotator — Apexon</h3>
-      <p style="color:#94a3b8;">Jan 2025 – Apr 2025</p>
-
-      <ul style="line-height:1.7; color:#cbd5e1; margin-top:12px;">
-        <li>
-          Annotated large-scale image and video datasets for autonomous driving
-          use cases including object detection, lane markings, pedestrians,
-          and traffic signs.
-        </li>
-        <li>
-          Ensured high data quality and consistency through systematic validation
-          and review processes.
-        </li>
-        <li>
-          Used Excel and Google Sheets to track annotations, perform quality checks,
-          and maintain project documentation.
-        </li>
-        <li>
-          Collaborated with engineers and QA teams to refine annotation guidelines
-          and improve model training accuracy.
-        </li>
-      </ul>
+    <div class="stats">
+      <div class="wrap">
+        <div class="stat"><b>8.6</b><span>M.Sc. CGPA</span></div>
+        <div class="stat"><b>5</b><span>Certifications</span></div>
+        <div class="stat"><b>TN, IN</b><span>Based in Tamil Nadu</span></div>
+      </div>
     </div>
+  </section>
 
+  <section class="about" id="about">
+    <div class="wrap grid">
+      <figure class="portrait">
+        <img src="portrait.jpg" alt="Illustrated portrait of Lucky Pehan">
+      </figure>
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Turning messy data into something people can use.</h2>
+        <p>I'm a computer science postgraduate (M.Sc., KAHE Coimbatore, CGPA 8.6) with a B.Sc. from SASTRA University. I completed a 13-month Data Analyst internship at Vcube Software Solutions in Madurai. I work across the data stack: cleaning and annotating datasets, building pipelines on Azure, training NLP and clustering models, and wiring language models to documents through retrieval.</p>
+        <p>I'm looking for data analyst, data science and AI/ML roles where I can ship work end to end, from the raw table to a running API.</p>
+        <h3 class="certs-h">Certifications</h3>
+        <ul class="certs">
+          <li style="--c:var(--pink)"><small>Microsoft</small>Azure Administrator Associate (AZ-104)</li>
+          <li style="--c:var(--blue)"><small>Microsoft</small>Azure Solutions Architect Expert (AZ-305)</li>
+          <li style="--c:var(--teal)"><small>365 Data Science</small>Data Scientist Career Track</li>
+          <li style="--c:var(--violet)"><small>Google Cloud</small>Prompt Design in Vertex AI</li>
+          <li style="--c:#e0a100"><small>Google</small>Gemini Certified Student</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="exp" id="experience">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h2>Where I've worked and learned.</h2>
+      <ol class="tl">
+        <li class="job t">
+          <div class="when">JUN 2025 – JUN 2026</div>
+          <div>
+            <h3>Data Analyst Intern</h3>
+            <p class="org">Vcube Software Solutions, Madurai</p>
+            <p class="d">Completed a 13-month internship as a Data Analyst.</p>
+            <div class="tags"><span class="tag">Data analysis</span></div>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">NOV 2025 – JAN 2026</div>
+          <div>
+            <h3>Market Research Analyst Intern</h3>
+            <p class="org">Abhyaz, Remote</p>
+            <p class="d">Gathered and organised market data, prepared analysis and summaries for stakeholders, and supported ad hoc research and reporting requests.</p>
+            <div class="tags"><span class="tag">Market research</span><span class="tag">Analysis</span><span class="tag">Reporting</span></div>
+          </div>
+        </li>
+        <li class="job b">
+          <div class="when">JAN 2025 – MAY 2025</div>
+          <div>
+            <h3>Data Annotator / Data Analyst</h3>
+            <p class="org">Apexon, Coimbatore</p>
+            <p class="d">Labeled and quality-checked datasets used for machine learning, and analyzed data to support the team's delivery work.</p>
+            <div class="tags"><span class="tag">Data annotation</span><span class="tag">Data analysis</span><span class="tag">Quality checks</span></div>
+          </div>
+        </li>
+        <li class="job v">
+          <div class="when">SEP 2024 – OCT 2024</div>
+          <div>
+            <h3>Generative AI Virtual Intern</h3>
+            <p class="org">Google Cloud, via Smart Internz</p>
+            <p class="d">Worked through Google Cloud's generative AI tooling, including prompt design and model use on Vertex AI.</p>
+            <div class="tags"><span class="tag">Generative AI</span><span class="tag">Vertex AI</span><span class="tag">Prompt design</span></div>
+          </div>
+        </li>
+        <li class="job v">
+          <div class="when">M.Sc. · CGPA 8.6</div>
+          <div>
+            <h3>Computer Science</h3>
+            <p class="org">Karpagam Academy of Higher Education, Coimbatore</p>
+            <p class="d">Postgraduate degree. Undergraduate B.Sc. at SASTRA University.</p>
+            <div class="tags"><span class="tag">Machine learning</span><span class="tag">Databases</span><span class="tag">Algorithms</span></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="proj" id="projects">
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <h2>Selected work.</h2>
+      <div class="cards">
+
+        <article class="card">
+          <div class="cover">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Diagram: documents flow into a vector store, then a language model answers">
+              <rect class="bgc" width="640" height="360"/>
+              <g class="gr" fill="none" stroke-width="1"><path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/></g>
+              <g class="sa" stroke-width="3" fill="none"><path d="M150 180H230M370 180H450"/><path d="M222 172l8 8-8 8M442 172l8 8-8 8"/></g>
+              <rect x="40" y="130" width="110" height="100" rx="12" fill="#2b2670" class="sw" stroke-opacity=".5" stroke-width="2"/>
+              <path class="sw" d="M62 160h66M62 178h66M62 196h40" stroke-width="4" stroke-linecap="round" stroke-opacity=".8"/>
+              <rect class="fa" x="230" y="120" width="140" height="120" rx="12"/>
+              <g class="fw"><circle cx="270" cy="160" r="7"/><circle cx="310" cy="150" r="7"/><circle cx="340" cy="185" r="7"/><circle cx="285" cy="205" r="7"/><circle cx="325" cy="215" r="7"/></g>
+              <path class="sw" d="M270 160L310 150L340 185L325 215L285 205Z" stroke-opacity=".7" fill="none"/>
+              <rect class="sa" x="450" y="130" width="150" height="100" rx="12" fill="#2b2670" stroke-width="3"/>
+              <text x="525" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" fill="#fff">/ask</text>
+              <g class="tx" font-size="12" text-anchor="middle"><text x="95" y="262">DOCS</text><text x="300" y="272">CHROMADB</text><text x="525" y="262">GEMINI</text></g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Doc Q&amp;A Agent</h3>
+            <p>A retrieval-augmented question answering service. A LangChain (LCEL) chain with Gemini answers from your documents, served through a FastAPI REST API with /health and /ask endpoints. GitHub Actions runs pytest on every push.</p>
+            <div class="tags"><span class="tag">LangChain</span><span class="tag">Gemini</span><span class="tag">FastAPI</span><span class="tag">ChromaDB</span><span class="tag">CI</span></div>
+          </div>
+        </article>
+
+        <article class="card t">
+          <div class="cover">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Chart: review sentiment split across negative, neutral and positive">
+              <rect class="bgc" width="640" height="360"/>
+              <g class="gr"><path d="M60 300H590M60 230H590M60 160H590M60 90H590"/></g>
+              <rect x="110" y="170" width="100" height="130" rx="8" fill="#ff4fa3"/>
+              <rect x="270" y="215" width="100" height="85" rx="8" fill="#cfc8ff"/>
+              <rect class="fa" x="430" y="80" width="100" height="220" rx="8"/>
+              <g class="tx" font-size="12" text-anchor="middle"><text x="160" y="325">NEGATIVE</text><text x="320" y="325">NEUTRAL</text><text x="480" y="325">POSITIVE</text></g>
+              <text class="tx" x="60" y="52" font-size="12" letter-spacing="1">SENTIMENT CLASSES · ILLUSTRATIVE</text>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Yelp Reviews Sentiment Analysis</h3>
+            <p>An NLP model built in PyTorch that classifies the sentiment of Yelp reviews, from text preparation through training and evaluation.</p>
+            <div class="tags"><span class="tag">PyTorch</span><span class="tag">NLP</span><span class="tag">Classification</span></div>
+          </div>
+        </article>
+
+        <article class="card y">
+          <div class="cover">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Scatter plot with three customer clusters">
+              <rect class="bgc" width="640" height="360"/>
+              <g class="gr" fill="none"><path d="M60 40V310H600"/></g>
+              <g class="fa"><circle cx="150" cy="240" r="8"/><circle cx="180" cy="215" r="8"/><circle cx="130" cy="200" r="8"/><circle cx="170" cy="255" r="8"/><circle cx="205" cy="238" r="8"/><circle cx="145" cy="270" r="8"/></g>
+              <g fill="#ff4fa3"><circle cx="330" cy="120" r="8"/><circle cx="360" cy="145" r="8"/><circle cx="310" cy="150" r="8"/><circle cx="350" cy="100" r="8"/><circle cx="385" cy="125" r="8"/><circle cx="325" cy="175" r="8"/></g>
+              <g fill="#12c4b0"><circle cx="490" cy="230" r="8"/><circle cx="520" cy="205" r="8"/><circle cx="470" cy="195" r="8"/><circle cx="510" cy="255" r="8"/><circle cx="545" cy="235" r="8"/><circle cx="485" cy="265" r="8"/></g>
+              <g fill="none" stroke-dasharray="4 5" stroke-width="2"><ellipse cx="165" cy="238" rx="68" ry="55" class="sa"/><ellipse cx="345" cy="138" rx="68" ry="55" stroke="#ff4fa3"/><ellipse cx="505" cy="232" rx="68" ry="55" stroke="#12c4b0"/></g>
+              <g class="tx" font-size="12"><text x="70" y="335">SPEND →</text><text x="64" y="34">FREQUENCY ↑</text></g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Customer Segmentation in Marketing</h3>
+            <p>Clustering analysis that groups customers into segments by behavior, so marketing teams can target each group differently.</p>
+            <div class="tags"><span class="tag">Clustering</span><span class="tag">scikit-learn</span><span class="tag">Python</span></div>
+          </div>
+        </article>
+
+        <article class="card bl">
+          <div class="cover">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Pipeline stages: ingest, transform, store, analyze">
+              <rect class="bgc" width="640" height="360"/>
+              <g class="sa" stroke-width="3" fill="none"><path d="M168 180H212M308 180H352M448 180H492"/></g>
+              <g fill="#2b2670" class="sw" stroke-opacity=".5" stroke-width="2"><rect x="40" y="140" width="128" height="80" rx="12"/><rect x="212" y="140" width="96" height="80" rx="12"/><rect x="352" y="140" width="96" height="80" rx="12"/></g>
+              <rect class="fa" x="492" y="140" width="108" height="80" rx="12"/>
+              <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#fff" text-anchor="middle"><text x="104" y="185">INGEST</text><text x="260" y="185">CLEAN</text><text x="400" y="185">STORE</text><text x="546" y="185" fill="#15123b" font-weight="500">ANALYZE</text></g>
+              <text class="tx" x="40" y="70" font-size="12" letter-spacing="1">AZURE · OLYMPICS DATA</text>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Tokyo Olympics Data Pipeline</h3>
+            <p>An end-to-end data engineering pipeline on Azure that ingests Tokyo Olympics data, transforms it, and prepares it for analysis.</p>
+            <div class="tags"><span class="tag">Azure</span><span class="tag">Data engineering</span><span class="tag">ETL</span></div>
+          </div>
+        </article>
+
+      </div>
+      
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's build something with your data.</h2>
+    <p class="lede">I'm open to data analyst, data science and AI/ML roles. Send a note and I'll reply soon.</p>
+    <div class="links">
+      <div><small>Email</small><span><a href="mailto:ilanahai21@gmail.com">ilanahai21@gmail.com</a></span></div>
+      <div><small>LinkedIn</small><span><a href="https://linkedin.com/in/ilanahai-pehan-53b805374" target="_blank" rel="noopener">linkedin.com/in/ilanahai-pehan-53b805374</a></span></div>
+      <div><small>GitHub</small><span><a href="https://github.com/Ilanahai" target="_blank" rel="noopener">github.com/Ilanahai</a></span></div>
+    </div>
+    <div class="foot"><span>Lucky Pehan</span><span>Tamil Nadu, India</span></div>
   </div>
-</section>
-
-
-
-<!-- PROJECTS -->
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="cards">
-
-    <div class="card">
-      <h3>Tokyo Olympics Data Pipeline</h3>
-      <p>Azure Data Factory • Databricks • Synapse • Power BI</p>
-      <a href="https://github.com/Ilanahai/Azure---Data-engineer-project" target="_blank">
-        View on GitHub →
-      </a>
-    </div>
-
-    <div class="card">
-      <h3>Yelp Reviews Sentiment Analysis</h3>
-      <p>Python • NLP • Machine Learning</p>
-      <a href="https://github.com/Ilanahai/AWS---Data-analytics-project" target="_blank">
-        View on GitHub →
-      </a>
-    </div>
-    <div class="card">
-      <h3>Customer Segmentation in Marketing with Python Project</h3>
-      <p>Python • Machine Learning • Data Analysis • Unsupervised Learning</p>
-      <a href="https://github.com/Ilanahai/Customer-Segmentation-in-Marketing-with-Python-Project" target="_blank">
-        View on GitHub →
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>📊 Data Analytics</h3>
-      <p>
-        SQL, Excel / Google Sheets, Data Visualization,
-        Google Workspace (Docs, Sheets, Gmail, Slides),
-        Jupyter Notebooks, Git
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>🐍 Programming</h3>
-      <p>
-        Python (Pandas, NumPy, Matplotlib),
-        C++, Java, Data Structures & Algorithms
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>☁ Cloud & AI</h3>
-      <p>
-        Microsoft Azure,
-        Google Cloud (BigQuery, Vertex AI),
-        Generative AI, Machine Learning Basics
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>📐 Mathematics</h3>
-      <p>
-        Statistics, Linear Algebra, Probability
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>🤝 Soft Skills</h3>
-      <p>
-        Problem Solving, Critical Thinking,
-        Team Collaboration, Documentation
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <h2>Certifications</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>
-        <a href="Az104.pdf"
-           target="_blank">
-          Azure Administrator Associate (AZ-104)
-        </a>
-      </h3>
-      <p>Microsoft</p>
-    </div>
-
-    <div class="card">
-      <h3>
-        <a href="AZ 305.pdf"
-           target="_blank">
-          Azure Solutions Architect (AZ-305)
-        </a>
-      </h3>
-      <p>Microsoft</p>
-    </div>
-
-    <div class="card">
-      <h3>
-        <a href="Virtual internship.pdf"
-           target="_blank">
-          Generative AI Virtual Internship
-        </a>
-      </h3>
-      <p>Google Cloud</p>
-    </div>
-
-    <div class="card">
-      <h3>
-        <a href="Google Cloud.pdf"
-           target="_blank">
-          Prompt Design in Vertex AI
-        </a>
-      </h3>
-      <p>Google Cloud</p>
-    </div>
-
-    <div class="card">
-      <h3>
-        <a href="Gemini.pdf"
-           target="_blank">
-          Gemini Certified Student
-        </a>
-      </h3>
-      <p>Google</p>
-    </div>
-
-    <div class="card">
-      <h3>
-        <a href="Data Sciene.pdf"
-           target="_blank">
-          Data Scientist Career Track
-        </a>
-      </h3>
-      <p>365 Data Science</p>
-    </div>
- </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <h2>Education</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>M.Sc Computer Science</h3>
-      KAHE University — CGPA 8.6
-    </div>
-    <div class="card">
-      <h3>B.Sc Computer Science</h3>
-      SASTRA University — CGPA 6.2
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <h2>Contact</h2>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Get in Touch</h3>
-
-      <p>
-        📧
-        <a href="mailto:ilanahai996@gmail.com">
-          ilanahai996@gmail.com
-        </a>
-      </p>
-
-      <p>
-        🔗
-        <a href="https://linkedin.com/in/ilanahai-pehan-53b805374"
-           target="_blank">
-          LinkedIn Profile
-        </a>
-      </p>
-
-      <p>
-        💻
-        <a href="https://github.com/Ilanahai"
-           target="_blank">
-          GitHub Profile
-        </a>
-      </p>
-
-      <p>
-        🌐
-        <a href="https://ilanahai.github.io/Portfolio/"
-           target="_blank">
-          Portfolio Website
-        </a>
-      </p>
-    </div>
-  </div>
-</section>
-
-
-<footer>
-© 2025 Ilanahai Pehan — Data Analyst Portfolio
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const navbar=document.getElementById("navbar");
-window.addEventListener("scroll",()=>{
-  navbar.classList.toggle("scrolled",window.scrollY>50);
-});
+/* More 3D: tilting cards (pointer) and floating shapes behind the hero text. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.portrait, .job, .card, .links div'), function (el) {
+    el.classList.add('tilt');
+    if (reduce || !fine) return;
+    el.addEventListener('pointermove', function (e) {
+      var b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      el.classList.add('tilting');
+      el.style.setProperty('--mx', (x * 100) + '%');
+      el.style.setProperty('--my', (y * 100) + '%');
+      el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 10) + 'deg) rotateY(' + ((x - 0.5) * 12) + 'deg) translateZ(0)';
+    });
+    el.addEventListener('pointerleave', function () { el.classList.remove('tilting'); el.style.transform = ''; });
+  });
+
+  var c = document.getElementById('shapes');
+  if (!c || !window.THREE) { if (c) c.style.display = 'none'; return; }
+  var R;
+  try { R = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true }); }
+  catch (e) { c.style.display = 'none'; return; }
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  var S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  cam.position.z = 14;
+  S.add(new THREE.AmbientLight(0xffffff, 0.7));
+  var dl = new THREE.DirectionalLight(0xffffff, 1); dl.position.set(4, 6, 8); S.add(dl);
+  var G = new THREE.Group(); S.add(G);
+
+  var cols = [0xffd23f, 0xff4fa3, 0x12c4b0, 0x2f7bff, 0xb794ff];
+  var geos = [
+    new THREE.IcosahedronGeometry(0.8, 0), new THREE.OctahedronGeometry(0.85), new THREE.TorusGeometry(0.62, 0.25, 16, 36),
+    new THREE.BoxGeometry(1, 1, 1), new THREE.TorusKnotGeometry(0.48, 0.17, 64, 10), new THREE.ConeGeometry(0.7, 1.2, 5)
+  ];
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var items = [];
+  for (var i = 0; i < 16; i++) {
+    var nx, ny;
+    do { nx = rnd() * 2 - 1; ny = rnd() * 2 - 1; } while (nx < 0.15 && ny > -0.75 && ny < 0.8);
+    var m = new THREE.Mesh(geos[i % geos.length], new THREE.MeshStandardMaterial({ color: cols[i % cols.length], roughness: 0.35, metalness: 0.1, flatShading: true }));
+    var s = 0.55 + rnd() * 0.75; m.scale.setScalar(s);
+    items.push({ m: m, nx: nx, ny: ny, z: -4 + rnd() * 6, rx: (rnd() - 0.5) * 0.012, ry: (rnd() - 0.5) * 0.016, ph: rnd() * 6.28 });
+    m.rotation.set(rnd() * 3, rnd() * 3, 0);
+    G.add(m);
+  }
+
+  var lw = 0, lh = 0;
+  function layout() {
+    var h = Math.tan(22.5 * Math.PI / 180) * 2;
+    items.forEach(function (it) {
+      var dist = cam.position.z - it.z, vh = h * dist, vw = vh * cam.aspect;
+      it.bx = it.nx * vw * 0.48; it.by = it.ny * vh * 0.46; it.m.position.z = it.z;
+    });
+  }
+  var mx = 0, my = 0, tx = 0, ty = 0, hero = document.getElementById('hero');
+  hero.addEventListener('pointermove', function (e) {
+    var b = hero.getBoundingClientRect();
+    tx = ((e.clientX - b.left) / b.width - 0.5) * 2; ty = ((e.clientY - b.top) / b.height - 0.5) * 2;
+  });
+  var running = true, t0 = performance.now();
+  function frame(now) {
+    if (!running) return;
+    requestAnimationFrame(frame);
+    var w = c.clientWidth, h = c.clientHeight;
+    if (w && h && (w !== lw || h !== lh)) { lw = w; lh = h; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); layout(); }
+    var t = (now - t0) / 1000;
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    G.rotation.y = mx * 0.14; G.rotation.x = my * 0.08;
+    items.forEach(function (it) {
+      if (!reduce) { it.m.rotation.x += it.rx; it.m.rotation.y += it.ry; }
+      it.m.position.x = it.bx; it.m.position.y = it.by + (reduce ? 0 : Math.sin(t * 0.9 + it.ph) * 0.25);
+    });
+    R.render(S, cam);
+  }
+  requestAnimationFrame(frame);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting;
+      if (vis && !running) { running = true; requestAnimationFrame(frame); } else if (!vis) { running = false; }
+    }).observe(hero);
+  }
+})();
 </script>
 
-</body>
-</html>
+
+</body></html>
